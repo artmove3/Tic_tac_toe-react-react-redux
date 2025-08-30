@@ -4,6 +4,12 @@
     border-radius: 8px;
     max-width: 246px;
     flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+}
+.resetFieldButton {
+    width: 100%;
+    border: 1px solid #000;
 }
 
 .fieldButton {

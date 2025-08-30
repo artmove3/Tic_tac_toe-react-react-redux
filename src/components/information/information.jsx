@@ -1,7 +1,7 @@
-import { store } from '../../redux/createStore';
+import { useSelector } from 'react-redux';
 
 export const Information = () => {
-	const { info } = store.getState();
+	const info = useSelector((state) => state.info);
 
 	return <div>{info}</div>;
 };

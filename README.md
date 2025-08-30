@@ -1,1 +1,1 @@
-Tic tac toe app created with react-vite and custom redux
+Tic tac toe app created with react-vite and react-redux

@@ -1,10 +1,15 @@
-import { useState } from 'react';
-import { store } from '../../redux/createStore';
 import styles from './field.module.css';
+import { useDispatch, useSelector } from 'react-redux';
 
 export const Field = () => {
-	const [fieldState, setFieldState] = useState({});
-	const { field, currentPlayer, isGameEnded, isDraw, info } = store.getState();
+	// выдает warning
+	// const { field, currentPlayer, isGameEnded, isDraw } = useSelector((state) => state);
+	const field = useSelector((state) => state.field);
+	const currentPlayer = useSelector((state) => state.currentPlayer);
+	const isGameEnded = useSelector((state) => state.isGameEnded);
+	const isDraw = useSelector((state) => state.isDraw);
+
+	const dispatch = useDispatch();
 
 	const WIN_PATTERNS = [
 		[0, 1, 2],
@@ -17,27 +22,36 @@ export const Field = () => {
 		[2, 4, 6],
 	];
 
+	const onWinPatternsCompare = () => {
+		dispatch({ type: 'END_GAME', payload: currentPlayer });
+	};
+
+	const onGameDraw = () => {
+		dispatch({ type: 'END_GAME_DRAW' });
+	};
+
+	const onResetButtonClick = () => {
+		dispatch({ type: 'RESTART_GAME' });
+	};
+
 	const defineWinner = () => {
 		WIN_PATTERNS.forEach((winPattern) => {
-			if (winPattern.every((item) => field[item] === currentPlayer)) {
-				store.dispatch({ type: 'END_GAME', payload: currentPlayer });
-			}
+			if (winPattern.every((item) => field[item] === currentPlayer))
+				onWinPatternsCompare();
 		});
-		if (field.every((item) => !!item)) store.dispatch({ type: 'END_GAME_DRAW' });
+		if (field.every((item) => !!item)) onGameDraw();
 	};
 
 	const fieldButtonHandle = (id) => {
 		if (!field[id]) {
-			store.dispatch({ type: 'SET_FIELD', payload: id });
-			store.dispatch({ type: 'CHANGE_CURRENT_PLAYER' });
+			dispatch({ type: 'SET_FIELD', payload: id });
+			dispatch({ type: 'CHANGE_CURRENT_PLAYER' });
 			defineWinner();
-			setFieldState(store.getState());
 		}
 	};
 
 	return (
 		<>
-			<div>{info}</div>
 			<div className={styles.fieldContainer}>
 				{field.map((el, i) => {
 					return (
@@ -52,6 +66,10 @@ export const Field = () => {
 						</button>
 					);
 				})}
+
+				<button className={styles.resetFieldButton} onClick={onResetButtonClick}>
+					Начать заново
+				</button>
 			</div>
 		</>
 	);
